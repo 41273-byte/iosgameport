@@ -2,29 +2,26 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090d">
-<title>NO NAME | iOS GAME PORTAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b10">
+<title>NO NAME | GAME PORTAL</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap');
-
-:root {
-  --bg: #09090d;
-  --panel: #121219;
-  --panel2: #191923;
-  --text: #f4f4f7;
-  --muted: #92929f;
-  --red: #ff3d5a;
-  --purple: #a855f7;
-  --border: #292936;
-}
-
 {
 
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+:root {
+  --bg: #0b0b10;
+  --card: #15151d;
+  --red: #ed4059;
+  --purple: #9564db;
+  --white: #f4f4f7;
+  --gray: #9999a8;
+  --border: #292934;
 }
 
 html {
@@ -33,9 +30,9 @@ html {
 
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: 'Kanit', sans-serif;
-  overflow-x: hidden;
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
 
 a {
@@ -45,33 +42,32 @@ a {
 
 .container {
   width: 90%;
-  max-width: 1150px;
+  max-width: 1120px;
   margin: auto;
 }
 
-/* NAVIGATION */
+/* HEADER */
 
 header {
+  background: #101016;
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(9,9,13,.94);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
+  z-index: 99;
 }
 
 .navbar {
-  min-height: 72px;
+  min-height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .logo {
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .logo span {
@@ -80,74 +76,36 @@ header {
 
 .nav-links {
   display: flex;
-  gap: 25px;
-  align-items: center;
-  font-size: 14px;
-  color: #b7b7c2;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #bdbdc8;
 }
 
 .nav-links a:hover {
   color: var(--red);
 }
 
-.discord-nav {
-  background: #5865f2;
-  color: white !important;
-  padding: 9px 16px;
-  border-radius: 8px;
-}
-
 /* HERO */
 
 .hero {
-  padding: 95px 0 75px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  right: -100px;
-  top: -100px;
-  background: var(--purple);
-  filter: blur(160px);
-  opacity: .18;
-}
-
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  left: -100px;
-  bottom: 0;
-  background: var(--red);
-  filter: blur(150px);
-  opacity: .12;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
+  padding: 95px 0 85px;
+  background:
+    radial-gradient(ellipse at 80% 20%, #51216c55, transparent 45%),
+    radial-gradient(ellipse at 10% 90%, #7d263955, transparent 40%);
 }
 
 .hero-label {
-  display: inline-block;
-  border: 1px solid #ff3d5a55;
-  color: #ff7588;
-  padding: 6px 13px;
-  border-radius: 30px;
+  color: #ff7287;
   font-size: 12px;
-  margin-bottom: 22px;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 8vw, 78px);
-  line-height: 1.1;
-  font-weight: 800;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.08;
+  margin: 18px 0;
+  font-weight: 900;
 }
 
 .hero h1 span {
@@ -155,121 +113,138 @@ header {
 }
 
 .hero p {
-  color: var(--muted);
-  margin-top: 18px;
-  line-height: 1.9;
-  max-width: 580px;
+  color: var(--gray);
+  max-width: 590px;
   font-size: 15px;
+  line-height: 1.9;
 }
 
-.hero-buttons {
+.buttons {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  flex-wrap: wrap;
+  margin-top: 27px;
 }
 
-.btn {
+.button {
   display: inline-block;
   padding: 12px 22px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
   transition: .25s;
 }
 
-.btn-main {
+.button-red {
   background: var(--red);
   color: white;
 }
 
-.btn-main:hover {
-  background: #e52a47;
+.button-red:hover {
+  background: #c92e48;
   transform: translateY(-3px);
 }
 
-.btn-outline {
+.button-dark {
   border: 1px solid var(--border);
-  color: white;
+  background: #ffffff08;
 }
 
-.btn-outline:hover {
+.button-dark:hover {
   border-color: var(--purple);
 }
 
-/* GENERAL SECTION */
+/* RGB */
 
-.section {
+.rgb-line {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #ff3355,
+    #a855f7,
+    #00d9ff,
+    #67e8a5,
+    #ffcc55,
+    #ff3355
+  );
+  background-size: 300% 100%;
+  animation: rgb 6s linear infinite;
+}
+
+@keyframes rgb {
+  from { background-position: 0 0; }
+  to { background-position: 300% 0; }
+}
+
+/* SECTIONS */
+
+section {
   padding: 55px 0;
 }
 
-.section-heading {
-  margin-bottom: 25px;
+.heading {
+  margin-bottom: 27px;
 }
 
-.section-heading small {
+.heading small {
   color: var(--red);
-  letter-spacing: 2px;
   font-size: 11px;
-  font-weight: 600;
+  letter-spacing: 3px;
 }
 
-.section-heading h2 {
+.heading h2 {
   font-size: 30px;
   margin-top: 5px;
 }
 
-.section-heading p {
-  color: var(--muted);
+.heading p {
+  color: var(--gray);
   font-size: 13px;
-  margin-top: 5px;
 }
 
 /* SEARCH */
 
-.search-box {
-  margin: 0 0 28px;
+.search {
+  margin-bottom: 25px;
 }
 
-.search-box input {
+.search input {
   width: 100%;
-  background: var(--panel);
+  padding: 15px;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 15px 18px;
+  border-radius: 9px;
   color: white;
-  outline: none;
-  font-family: inherit;
   font-size: 14px;
+  outline: none;
 }
 
-.search-box input:focus {
+.search input:focus {
   border-color: var(--red);
 }
 
-/* GAME GRID */
+/* GAMES */
 
-.game-grid {
+.games {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-.game-card {
-  background: var(--panel);
+.game {
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 13px;
   overflow: hidden;
-  transition: .3s;
+  transition: .25s;
 }
 
-.game-card:hover {
+.game:hover {
   transform: translateY(-5px);
-  border-color: #ff3d5a88;
-  box-shadow: 0 8px 35px #0008;
+  border-color: #ed405988;
 }
 
-.game-art {
+.art {
   height: 145px;
   display: flex;
   align-items: end;
@@ -278,117 +253,101 @@ header {
   overflow: hidden;
 }
 
-.game-art:before {
+.art:after {
   content: "";
-  position: absolute;
-  width: 170px;
-  height: 170px;
-  right: -30px;
-  top: -65px;
-  border: 30px solid #ffffff12;
+  width: 180px;
+  height: 180px;
+  border: 25px solid #ffffff12;
   border-radius: 50%;
-}
-
-.game-art:after {
-  content: "";
   position: absolute;
-  width: 120px;
-  height: 120px;
-  right: 70px;
-  bottom: -90px;
-  background: #ffffff13;
-  border-radius: 50%;
+  right: -45px;
+  top: -80px;
 }
 
-.art-farm {
-  background: linear-gradient(130deg,#254b37,#172b31,#6b6338);
+.art small {
+  display: block;
+  color: #ffffff9c;
+  letter-spacing: 2px;
+  font-size: 10px;
 }
 
-.art-life {
-  background: linear-gradient(130deg,#513c76,#242442,#8d5275);
-}
-
-.art-gta {
-  background: linear-gradient(130deg,#8a342e,#30212a,#151a29);
-}
-
-.art-naruto {
-  background: linear-gradient(130deg,#a34d23,#35212c,#202b48);
-}
-
-.art-demon {
-  background: linear-gradient(130deg,#632f49,#271c38,#9b453a);
-}
-
-.art-title {
+.art strong {
+  font-size: 23px;
+  line-height: 1.2;
   position: relative;
   z-index: 2;
 }
 
-.art-title small {
-  display: block;
-  color: #ffffff9c;
-  font-size: 10px;
-  letter-spacing: 2px;
+.farm-art {
+  background: linear-gradient(130deg,#315c43,#182e34,#77633b);
 }
 
-.art-title strong {
-  display: block;
-  font-size: 23px;
-  line-height: 1.2;
+.life-art {
+  background: linear-gradient(130deg,#66468b,#252644,#9a5378);
 }
 
-.game-info {
+.gta-art {
+  background: linear-gradient(130deg,#893c32,#29212d,#141a2b);
+}
+
+.naruto-art {
+  background: linear-gradient(130deg,#a35a28,#352238,#202b48);
+}
+
+.demon-art {
+  background: linear-gradient(130deg,#71354a,#292039,#a34d42);
+}
+
+.game-content {
   padding: 19px;
 }
 
-.game-category {
-  color: #ff7186;
+.category {
   font-size: 11px;
-  letter-spacing: 1px;
-  font-weight: 600;
+  color: #ff7388;
+  letter-spacing: 1.5px;
+  font-weight: bold;
 }
 
-.game-info h3 {
+.game h3 {
   font-size: 20px;
   margin: 7px 0;
 }
 
-.game-info p {
-  color: var(--muted);
+.game p {
+  color: var(--gray);
   font-size: 13px;
   line-height: 1.8;
 }
 
-.device-info {
-  background: #1b1b27;
-  border-left: 3px solid var(--purple);
+.device {
+  margin-top: 14px;
   padding: 11px;
-  margin-top: 15px;
+  background: #20202b;
+  border-left: 3px solid var(--purple);
   border-radius: 5px;
+  color: #c9c9d5;
   font-size: 12px;
-  line-height: 1.7;
-  color: #c9c9d6;
 }
 
-.device-info b {
-  color: #c18aff;
+.device strong {
+  color: #c89aff;
 }
 
 .downloads {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 17px;
+  margin-top: 16px;
 }
 
 .downloads a {
+  background: #272733;
+  border: 1px solid #3a3a49;
   padding: 9px 15px;
-  background: #252532;
-  border: 1px solid #363645;
   border-radius: 7px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: bold;
   transition: .2s;
 }
 
@@ -397,44 +356,32 @@ header {
   border-color: var(--red);
 }
 
-.empty {
+.game-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.game-note a {
+  color: #ff7187;
+  text-decoration: underline;
+}
+
+.no-result {
   display: none;
+  padding: 25px;
   text-align: center;
-  color: var(--muted);
-  padding: 30px;
-}
-
-/* RGB LINE */
-
-.rgb-line {
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(90deg,
-    #ff3d5a,
-    #a855f7,
-    #00d9ff,
-    #65f5a5,
-    #ffcc50,
-    #ff3d5a);
-  background-size: 300% 100%;
-  animation: rgb 5s linear infinite;
-}
-
-@keyframes rgb {
-  from {background-position: 0%}
-  to {background-position: 300%}
+  color: var(--gray);
 }
 
 /* COMMUNITY */
 
 .community {
-  background: linear-gradient(135deg,#181426,#10101a);
-  border: 1px solid #3b2c52;
-  border-radius: 18px;
-  padding: 40px 25px;
+  background: linear-gradient(135deg,#20172e,#11111b);
+  border: 1px solid #49315e;
+  border-radius: 15px;
+  padding: 40px 20px;
   text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 
 .community h2 {
@@ -442,61 +389,58 @@ header {
 }
 
 .community p {
-  color: #aaa5b9;
+  color: var(--gray);
+  margin: 12px 0 22px;
   font-size: 14px;
-  margin: 12px 0 23px;
-  line-height: 1.8;
 }
 
-.discord-button {
+.discord {
   display: inline-block;
   background: #5865f2;
-  color: white;
   padding: 13px 25px;
-  border-radius: 9px;
-  font-weight: 600;
-  transition: .3s;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .2s;
 }
 
-.discord-button:hover {
+.discord:hover {
   background: #4752c4;
-  transform: scale(1.04);
+  transform: translateY(-3px);
 }
 
 /* CREDIT */
 
-.credit {
-  padding: 55px 0;
-}
-
 .credit-box {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
   padding: 25px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 .credit-box h3 {
-  font-size: 21px;
   margin-bottom: 15px;
 }
 
 .credit-box p {
   color: #aaa;
   font-size: 14px;
-  line-height: 2;
+  line-height: 2.2;
 }
 
-.credit-box span {
+.credit-box strong {
   color: white;
-  font-weight: 600;
+}
+
+.credit-box a {
+  color: #8996ff;
 }
 
 /* FOOTER */
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 25px 0;
+  padding: 25px 10px;
   text-align: center;
   color: #777;
   font-size: 12px;
@@ -516,9 +460,8 @@ footer span {
   }
 
   .nav-links {
-    gap: 15px;
-    flex-wrap: wrap;
     justify-content: center;
+    gap: 13px;
     font-size: 12px;
   }
 
@@ -526,16 +469,16 @@ footer span {
     padding: 65px 0;
   }
 
-  .game-grid {
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .games {
     grid-template-columns: 1fr;
   }
 
-  .section {
+  section {
     padding: 38px 0;
-  }
-
-  .hero h1 {
-    font-size: 43px;
   }
 }
 </style>
@@ -544,57 +487,52 @@ footer span {
 <body>
 
 <header>
-<div class="container navbar">
+  <div class="container navbar">
+    <div class="logo">NO NAME<span>.</span></div>
 
-  <div class="logo">
-    NO NAME<span>.</span>
+    <nav class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#farm">FARM & LIFE</a>
+      <a href="#action">ACTION</a>
+      <a href="#community">COMMUNITY</a>
+      <a href="#credit">CREDIT</a>
+    </nav>
   </div>
-
-  <nav class="nav-links">
-    <a href="#home">หน้าแรก</a>
-    <a href="#farm">เกมฟาร์ม</a>
-    <a href="#action">เกมแอ็กชัน</a>
-    <a href="#credit">เครดิต</a>
-    <a href="https://discord.gg/rhcm" class="discord-nav">
-      Community
-    </a>
-  </nav>
-
-</div>
 </header>
 
 <div class="rgb-line"></div>
 
-<!-- HOME -->
-
 <main>
 
+<!-- HOME -->
+
 <section class="hero" id="home">
-<div class="container hero-content">
+<div class="container">
 
   <div class="hero-label">
-    WELCOME TO NO NAME COMMUNITY
+    NO NAME GAME COLLECTION
   </div>
 
   <h1>
-    YOUR GAME.<br>
-    YOUR <span>WORLD.</span>
+    PLAY YOUR<br>
+    OWN <span>WORLD.</span>
   </h1>
 
   <p>
-    พื้นที่รวมเกมสำหรับคนที่ชื่นชอบการเล่นเกมบน iOS
-    รวบรวมเกมหลากหลายแนว แยกหมวดหมู่ให้ค้นหาได้ง่าย
-    พร้อมรายละเอียดและลิงก์ของแต่ละเกม
+    ยินดีต้อนรับสู่คลังเกม iOS
+    พื้นที่รวบรวมเกมหลากหลายแนว
+    ทั้งเกมทำฟาร์ม เกมจำลองชีวิต
+    และเกมแอ็กชัน
+    เลือกเกมที่คุณสนใจแล้วไปสนุกกัน
   </p>
 
-  <div class="hero-buttons">
-    <a href="#farm" class="btn btn-main">
-      เลือกดูเกม
+  <div class="buttons">
+    <a href="#farm" class="button button-red">
+      EXPLORE GAMES
     </a>
 
-    <a href="https://discord.gg/rhcm"
-       class="btn btn-outline">
-      เข้าร่วม Community
+    <a href="#community" class="button button-dark">
+      OUR COMMUNITY
     </a>
   </div>
 
@@ -605,75 +543,79 @@ footer span {
 
 <!-- FARM -->
 
-<section class="section container" id="farm">
+<section id="farm">
+<div class="container">
 
-<div class="section-heading">
-  <small>COLLECTION / 01</small>
-  <h2>🌱 FARM & LIFE</h2>
-  <p>เกมแนวทำฟาร์ม จำลองชีวิต และการผจญภัยแบบสบาย ๆ</p>
-</div>
+  <div class="heading">
+    <small>COLLECTION 01</small>
+    <h2>🌱 FARM & LIFE</h2>
+    <p>เกมทำฟาร์ม จำลองชีวิต และการใช้ชีวิตในโลกเสมือน</p>
+  </div>
 
-<div class="game-grid">
+  <div class="games">
 
-  <article class="game-card">
-    <div class="game-art art-farm">
-      <div class="art-title">
-        <small>FARMING / SIMULATION</small>
-        <strong>DORAEMON<br>STORY OF SEASONS</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">FARMING GAME</div>
-      <h3>Doraemon Story of Seasons</h3>
-      <p>
-        ออกเดินทางไปกับโดราเอมอน
-        ปลูกผัก ทำฟาร์ม เลี้ยงสัตว์
-        และใช้ชีวิตในหมู่บ้าน
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+    <article class="game">
+      <div class="art farm-art">
+        <div>
+          <small>FARMING / SIMULATION</small>
+          <strong>DORAEMON<br>STORY OF SEASONS</strong>
+        </div>
       </div>
 
-      <div class="downloads">
-        <a href="https://gofile.io/d/tnN4wjLv" target="_blank">IPA</a>
-        <a href="https://gofile.io/d/v9JOSdtU" target="_blank">ROMFS</a>
+      <div class="game-content">
+        <div class="category">FARMING GAME</div>
+        <h3>Doraemon Story of Seasons</h3>
+
+        <p>
+          ออกเดินทางไปกับโดราเอมอน
+          ปลูกผัก เลี้ยงสัตว์ ทำฟาร์ม
+          และใช้ชีวิตในหมู่บ้าน
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+        </div>
+
+        <div class="downloads">
+          <a href="https://gofile.io/d/tnN4wjLv" target="_blank" rel="noopener">IPA</a>
+          <a href="https://gofile.io/d/v9JOSdtU" target="_blank" rel="noopener">ROMFS</a>
+        </div>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="game-card">
-    <div class="game-art art-life">
-      <div class="art-title">
-        <small>LIFE SIMULATION</small>
-        <strong>THE SIMS 3</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">LIFE SIMULATION</div>
-      <h3>The Sims 3 (ภาษาไทย)</h3>
-      <p>
-        จำลองชีวิต สร้างตัวละคร
-        ออกแบบบ้าน และเลือกเส้นทางชีวิต
-        ในแบบที่คุณต้องการ
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+    <article class="game">
+      <div class="art life-art">
+        <div>
+          <small>LIFE SIMULATION</small>
+          <strong>THE SIMS 3</strong>
+        </div>
       </div>
 
-      <div class="downloads">
-        <a href="https://gofile.io/d/iZrctQpB" target="_blank">IPA</a>
-      </div>
-    </div>
-  </article>
+      <div class="game-content">
+        <div class="category">LIFE SIMULATION</div>
+        <h3>The Sims 3 (ภาษาไทย)</h3>
 
+        <p>
+          จำลองชีวิต สร้างตัวละคร
+          ออกแบบบ้าน และสร้างเรื่องราว
+          ในแบบที่คุณต้องการ
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+        </div>
+
+        <div class="downloads">
+          <a href="https://gofile.io/d/iZrctQpB" target="_blank" rel="noopener">IPA</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
 </div>
 </section>
 
@@ -681,269 +623,258 @@ footer span {
 
 <!-- ACTION -->
 
-<section class="section container" id="action">
+<section id="action">
+<div class="container">
 
-<div class="section-heading">
-  <small>COLLECTION / 02</small>
-  <h2>⚔️ ACTION & ADVENTURE</h2>
-  <p>เกมแนวต่อสู้ แอ็กชัน และการผจญภัย</p>
+  <div class="heading">
+    <small>COLLECTION 02</small>
+    <h2>⚔️ ACTION & ADVENTURE</h2>
+    <p>เกมต่อสู้ ผจญภัย และเกมแอ็กชัน</p>
+  </div>
+
+  <div class="search">
+    <input
+      type="search"
+      id="gameSearch"
+      placeholder="ค้นหาเกม เช่น GTA, Naruto, Demon Slayer..."
+      oninput="searchGames()">
+  </div>
+
+  <div class="games" id="gameList">
+
+    <article class="game">
+      <div class="art gta-art">
+        <div>
+          <small>OPEN WORLD / ACTION</small>
+          <strong>GRAND THEFT AUTO V</strong>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="category">OPEN WORLD</div>
+        <h3>GTA V</h3>
+
+        <p>
+          สำรวจเมือง ทำภารกิจ
+          และสัมผัสประสบการณ์เกมโลกเปิด
+          ในรูปแบบแอ็กชัน
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          เกมมีความต้องการทรัพยากรสูง
+          ควรตรวจสอบระบบที่ใช้รันก่อน
+        </div>
+
+        <div class="downloads">
+          <a href="https://gofile.io/d/TtgvSL5b" target="_blank" rel="noopener">IPA</a>
+          <a href="https://bzzhr.co/3e9ju9yass6h" target="_blank" rel="noopener">DATA</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="art naruto-art">
+        <div>
+          <small>ANIME / FIGHTING</small>
+          <strong>NARUTO CONNECTIONS</strong>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="category">FIGHTING GAME</div>
+        <h3>Naruto Connections</h3>
+
+        <p>
+          เกมต่อสู้จากจักรวาลนารูโตะ
+          รวมตัวละครและการต่อสู้
+          ในโลกของเหล่านินจา
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+        </div>
+
+        <div class="downloads">
+          <a href="https://gofile.io/d/j4WLXdKG" target="_blank" rel="noopener">IPA</a>
+          <a href="https://gofile.io/d/XmNtULYT" target="_blank" rel="noopener">ROMFS</a>
+          <a href="https://gofile.io/d/4LR7JlAA" target="_blank" rel="noopener">DLC</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="art demon-art">
+        <div>
+          <small>ANIME / ACTION</small>
+          <strong>DEMON SLAYER 1</strong>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="category">ACTION GAME</div>
+        <h3>Demon Slayer 1</h3>
+
+        <p>
+          เกมแอ็กชันจากดาบพิฆาตอสูร
+          สนุกกับการต่อสู้และเรื่องราว
+          ของเหล่านักล่าอสูร
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
+        </div>
+
+        <div class="downloads">
+          <a href="https://gofile.io/d/bSd43mJr" target="_blank" rel="noopener">IPA</a>
+          <a href="https://gofile.io/d/ZITkdqAj" target="_blank" rel="noopener">ROM</a>
+        </div>
+
+        <div class="game-note">
+          มีไฟล์แก้ไขปัญหาเกม:
+          <a href="https://dropdrive.rip/d/EuNnKOv1" target="_blank" rel="noopener">
+            FIX FILE
+          </a>
+          <br>
+          วางในโฟลเดอร์เกมตามคำแนะนำของตัวติดตั้ง
+        </div>
+      </div>
+    </article>
+
+    <article class="game">
+      <div class="art demon-art">
+        <div>
+          <small>ANIME / ACTION</small>
+          <strong>DEMON SLAYER 2</strong>
+        </div>
+      </div>
+
+      <div class="game-content">
+        <div class="category">ACTION GAME</div>
+        <h3>Demon Slayer 2</h3>
+
+        <p>
+          รายการเกมภาค 2
+          พร้อมลิงก์รวมเกม
+        </p>
+
+        <div class="device">
+          <strong>อุปกรณ์ที่รองรับ</strong><br>
+          ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
+          โปรดตรวจสอบรายละเอียดไฟล์ก่อนติดตั้ง
+        </div>
+
+        <div class="downloads">
+          <a href="https://dropdrive.rip/d/kbIVz2d9" target="_blank" rel="noopener">
+            DOWNLOAD
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="no-result" id="noResult">
+    ไม่พบเกมที่ค้นหา ลองพิมพ์ชื่อเกมใหม่อีกครั้ง
+  </div>
+
 </div>
-
-<div class="search-box">
-  <input
-    type="text"
-    id="gameSearch"
-    placeholder="ค้นหาชื่อเกม..."
-    oninput="searchGames()">
-</div>
-
-<div class="game-grid" id="actionGames">
-
-  <article class="game-card">
-    <div class="game-art art-gta">
-      <div class="art-title">
-        <small>OPEN WORLD / ACTION</small>
-        <strong>GRAND THEFT AUTO V</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">OPEN WORLD</div>
-      <h3>GTA V</h3>
-      <p>
-        เกมแนวโลกเปิด สำรวจเมือง
-        ทำภารกิจ และสัมผัสประสบการณ์
-        แอ็กชันในโลกขนาดใหญ่
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        เกมมีความต้องการทรัพยากรสูง
-        โปรดตรวจสอบระบบที่ใช้รันเกมก่อน
-      </div>
-
-      <div class="downloads">
-        <a href="https://gofile.io/d/TtgvSL5b" target="_blank">IPA</a>
-        <a href="https://bzzhr.co/3e9ju9yass6h" target="_blank">DATA</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-art art-naruto">
-      <div class="art-title">
-        <small>ANIME / FIGHTING</small>
-        <strong>NARUTO CONNECTIONS</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">FIGHTING GAME</div>
-      <h3>Naruto Connections</h3>
-      <p>
-        เกมต่อสู้จากจักรวาลนารูโตะ
-        สนุกกับตัวละครและการต่อสู้
-        ในโลกนินจา
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
-      </div>
-
-      <div class="downloads">
-        <a href="https://gofile.io/d/j4WLXdKG" target="_blank">IPA</a>
-        <a href="https://gofile.io/d/XmNtULYT" target="_blank">ROMFS</a>
-        <a href="https://gofile.io/d/4LR7JlAA" target="_blank">DLC</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-art art-demon">
-      <div class="art-title">
-        <small>ANIME / ACTION</small>
-        <strong>DEMON SLAYER 1</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">ACTION GAME</div>
-      <h3>Demon Slayer 1</h3>
-      <p>
-        เกมแอ็กชันจากดาบพิฆาตอสูร
-        ออกต่อสู้และสัมผัสเรื่องราว
-        ของเหล่านักล่าอสูร
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        โปรดตรวจสอบความเข้ากันได้ก่อนติดตั้ง
-      </div>
-
-      <div class="downloads">
-        <a href="https://gofile.io/d/bSd43mJr" target="_blank">IPA</a>
-        <a href="https://gofile.io/d/ZITkdqAj" target="_blank">ROM</a>
-      </div>
-
-      <div class="device-info">
-        <b>ไฟล์แก้ไขปัญหาเกม:</b><br>
-        <a href="https://dropdrive.rip/d/EuNnKOv1"
-           target="_blank"
-           style="color:#ff7186">
-          ดาวน์โหลดไฟล์แก้ไข ↗
-        </a>
-        <br>
-        วางในโฟลเดอร์เกมตามคำแนะนำของตัวติดตั้ง
-      </div>
-    </div>
-  </article>
-
-  <article class="game-card">
-    <div class="game-art art-demon">
-      <div class="art-title">
-        <small>ANIME / ACTION</small>
-        <strong>DEMON SLAYER 2</strong>
-      </div>
-    </div>
-
-    <div class="game-info">
-      <div class="game-category">ACTION GAME</div>
-      <h3>Demon Slayer 2</h3>
-      <p>
-        รายการเกมภาค 2
-        พร้อมลิงก์รวมเกมสำหรับตรวจสอบไฟล์
-      </p>
-
-      <div class="device-info">
-        <b>อุปกรณ์ที่รองรับ:</b><br>
-        ยังไม่มีข้อมูลยืนยันรุ่นขั้นต่ำ
-        โปรดตรวจสอบรายละเอียดไฟล์ก่อนติดตั้ง
-      </div>
-
-      <div class="downloads">
-        <a href="https://dropdrive.rip/d/kbIVz2d9"
-           target="_blank">
-          รวมเกม
-        </a>
-      </div>
-    </div>
-  </article>
-
-</div>
-
-<div class="empty" id="emptyMessage">
-  ไม่พบเกมที่ค้นหา
-</div>
-
 </section>
 
 <div class="rgb-line"></div>
 
 <!-- COMMUNITY -->
 
-<section class="section container">
+<section id="community">
+<div class="container">
 
-<div class="community">
+  <div class="community">
+    <h2>JOIN OUR COMMUNITY</h2>
 
-  <div class="section-heading">
-    <small>OUR COMMUNITY</small>
+    <p>
+      มาร่วมพูดคุย แลกเปลี่ยนประสบการณ์
+      และติดตามข่าวสารกับเพื่อน ๆ
+      ใน Community ของเรา
+    </p>
+
+    <a class="discord"
+       href="https://discord.gg/rhcm"
+       target="_blank"
+       rel="noopener">
+      JOIN DISCORD COMMUNITY ↗
+    </a>
   </div>
 
-  <h2>JOIN THE COMMUNITY</h2>
-
-  <p>
-    พื้นที่สำหรับคนรักเกม<br>
-    มาพูดคุย แลกเปลี่ยนประสบการณ์
-    และติดตามข่าวสารไปด้วยกัน
-  </p>
-
-  <a href="https://discord.gg/rhcm"
-     target="_blank"
-     class="discord-button">
-    เข้าร่วม Discord Community ↗
-  </a>
-
 </div>
-
 </section>
 
 <!-- CREDIT -->
 
-<section class="credit container" id="credit">
+<section id="credit">
+<div class="container">
 
-<div class="credit-box">
+  <div class="credit-box">
+    <h3>ABOUT / CREDIT</h3>
 
-  <h3>ABOUT & CREDIT</h3>
+    <p>
+      Website : <strong>NO NAME GAME PORTAL</strong><br>
+      Creator : <strong>Supanat Tangkum</strong><br>
+      Discord : <strong>noname.zxo</strong><br>
+      Instagram : <strong>noname.ez.gg</strong><br>
+      Facebook : <strong>Supanat Tangkum</strong><br>
+      Community :
+      <a href="https://discord.gg/rhcm" target="_blank" rel="noopener">
+        Discord Server
+      </a>
+    </p>
 
-  <p>
-    Website : <span>NO NAME GAME PORTAL</span>
-    <br>
-    Creator : <span>Supanat Tangkum</span>
-    <br>
-    Discord : <span>noname.zxo</span>
-    <br>
-    Instagram : <span>noname.ez.gg</span>
-    <br>
-    Facebook : <span>Supanat Tangkum</span>
-    <br>
-    Community :
-    <a href="https://discord.gg/rhcm"
-       target="_blank"
-       style="color:#8b96ff">
-       Discord Server
-    </a>
-  </p>
-
-  <p style="margin-top:15px">
-    ขอบคุณทุกคนที่เข้ามาเยี่ยมชมเว็บไซต์
-    และสนับสนุน Community ของเรา
-  </p>
+    <p style="margin-top:15px">
+      ขอบคุณทุกคนที่เข้ามาเยี่ยมชม
+      และสนับสนุนเว็บไซต์ของเรา
+    </p>
+  </div>
 
 </div>
-
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-    <span>NO NAME</span> GAME PORTAL
-    <br>
-    © 2026 All Rights Reserved
-    <br>
-    Made for gamers, by gamers.
-  </div>
+  <span>NO NAME</span> GAME PORTAL
+  <br>
+  © 2026 All Rights Reserved
+  <br>
+  Made for gamers, by gamers.
 </footer>
 
 <script>
 function searchGames() {
-  const input = document
+  const keyword = document
     .getElementById("gameSearch")
-    .value.toLowerCase();
+    .value.toLowerCase()
+    .trim();
 
-  const cards = document.querySelectorAll(
-    "#actionGames .game-card"
-  );
+  const cards = document.querySelectorAll(".game");
+  let found = 0;
 
-  let visible = 0;
+  cards.forEach(function(card) {
+    const text = card.textContent.toLowerCase();
 
-  cards.forEach(card => {
-    const name = card.innerText.toLowerCase();
-
-    if (name.includes(input)) {
+    if (text.includes(keyword)) {
       card.style.display = "";
-      visible++;
+      found++;
     } else {
       card.style.display = "none";
     }
   });
 
-  document.getElementById("emptyMessage")
-    .style.display = visible === 0 ? "block" : "none";
+  document.getElementById("noResult").style.display =
+    found === 0 ? "block" : "none";
 }
 </script>
 
